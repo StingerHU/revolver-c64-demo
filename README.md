@@ -6,243 +6,218 @@
 
 # REVOLVER – Western Arena Duel · Limited demo
 
-**Four gunslingers. Two arenas. One screen. The last one standing takes the round.**
+**Grab a joystick, call your friends, and settle it like they did in the old west.**
 
-A 1–4 player western arena shooter for the **Commodore 64**, written in 6502 machine code<br>
-and built around a **16 MB RAM Expansion Unit**.
+A western shoot-out for 1–4 players on the **Commodore 64** with a **16 MB REU**
 
 ### Download: [English version](../../raw/main/download/revolver_demo_v0.207_en.zip) · [Magyar változat](../../raw/main/download/revolver_demo_v0.207_hu.zip)
 
-Demo v0.207 · 31 December 2026 · Full game expected in Q1 2027 · Premiere on itch.io
+Demo v0.207 · 31 December 2026
 
-[In the demo](#what-is-in-the-demo) · [Quick start](#quick-start) · [Controllers](#controllers-two-buttons-recommended) · [Gameplay](#gameplay) · [Heroes](#the-gunslingers) · [Arenas](#the-arenas) · [Story mode](#story-mode-dead-or-alive) · [Why the REU?](#what-the-16-mb-reu-makes-possible) · [Release plans](#release-plans)
+[What's in the demo?](#whats-in-the-demo) · [Getting started](#getting-started) · [Controls](#controls) · [How a duel goes](#how-a-duel-goes) · [Heroes](#pick-your-gunslinger) · [Arenas](#where-youll-be-fighting) · [Story mode](#playing-alone) · [Why a REU?](#why-does-it-need-a-reu) · [What's next](#whats-next)
 
 <img src="images/gameplay.gif" width="640" alt="Four players duel in the Town while the train thunders through">
 
 </div>
 
-The cylinders spin, dust fills the street, and somebody is not going home tonight. REVOLVER puts up to four
-players into the same arena at the same moment: no split screen, no scrolling, nowhere to hide for long.
-You learn it in seconds. Then the train comes, a lantern crashes down in flames, a ghost climbs out of the grave, and
-you find out how much there is to master.
+Howdy, stranger! Glad you stopped by.
 
-> **Why REVOLVER exists:** modern takes on the C64 can do far more than the original machine, and it was time for software
-> that really uses it. That was the first goal, so REVOLVER has been **designed around the REU from the very first moment**.
-> [See what that brings](#what-the-16-mb-reu-makes-possible).
+REVOLVER is best with a few friends squeezed onto the same sofa. Up to four of you share one screen and one dusty arena, and whoever is
+still standing at the end takes the round. You'll have the hang of it within a minute. Then the train whistle blows while you're
+busy aiming at somebody, and you'll see why everyone wants "just one more round".
 
-## What is in the demo
+## What's in the demo?
 
-The demo is limited by its content, not by time: it never expires.
+Quite a lot, actually, and it won't expire on you. It's simply a smaller slice of the game:
 
-| | This demo | The full game |
+| | In this demo | In the full game |
 |---|---|---|
-| **Heroes** | 4: Marshal Cole, Scarlett Kane, Black Jack Mason, Red Coyote | 6: also The Shadow and Bowie Bill |
-| **Arenas** | 2: Town and Graveyard, three layouts each | 7 arenas, 21 layouts |
-| **Multiplayer** | duels for 2–4 players | the same, with optional ability cards |
+| **Heroes** | Marshal Cole, Scarlett Kane, Black Jack Mason and Red Coyote | The Shadow and Bowie Bill join them |
+| **Arenas** | Town and Graveyard, three layouts each | 7 arenas, 21 layouts |
+| **With friends** | duels for 2–4 players | plus ability cards, if you like to gamble |
 | **Story mode** | the first two duels | seven duels, two of them against bosses, and an ending for each hero |
-| **Shooting gallery** | practice for one or two players | also a bonus round in the story |
-| **High scores** | kept until the machine is switched off | saved to a file |
-| **Languages** | English and Hungarian | English and Hungarian |
+| **Shooting gallery** | practice, for one or two | a bonus round in the story, too |
+| **High scores** | remembered until you switch off | saved to a file |
 
-Below, everything that only the full game has is marked **(full game)**.
+You can play it in English or in Hungarian. Further down you'll also read about things that only the full game has. We've marked those, so you won't
+go looking for them here.
 
-## Quick start
+## Getting started
 
-**You need**
+Here's what you'll need:
 
 - a PAL Commodore 64 with an **Ultimate II+**, or an **Ultimate 64 / Ultimate 64 Elite II**
-- in the Ultimate's settings: **REU enabled, 16 MB** · **Command Interface enabled** · **drive A in 1581 mode** · **no cartridge**
-- a controller for each player, **preferably with two buttons** (FIRE 2 is read from the paddle line, POTX); a **Protovision 4 Player Adapter** or a compatible one for players 3 and 4
-- optional: a second SID at `$D420` or `$D500`
+- these settings on the Ultimate: **REU enabled, 16 MB** · **Command Interface enabled** · **drive A in 1581 mode** · **no cartridge**
+- a controller each, ideally with two fire buttons, and a **Protovision 4 Player Adapter** (or a compatible one) if there are three or four of you
+- a second SID at `$D420` or `$D500`, if you happen to have one. It's a treat, but you don't need it.
 
-No SID or other device may sit at `$DF00`–`$DFFF` (I/O2), because it would hide the REU.
+Got everything? Then:
 
-**Start the game**
+1. Download the version you'd like and unpack it. Keep the `.d81` and the `.reu` file together in the same folder.
+2. Mount the `.d81`.
+3. Type `LOAD"*",8,1`, then `RUN`, and off you go. Seen the intro already? SPACE skips it.
 
-1. Download the version you want and unpack it. Keep the `.d81` and the `.reu` file in the same folder.
-2. Mount the `.d81` file.
-3. Type `LOAD"*",8,1`, then `RUN`.
+**It can't find the `.reu` file?** Don't worry, you can load it by hand: press ENTER on the file in the Ultimate's menu, choose *Load into REU*
+and start the disk again. *REU Preload* with offset 0 works as well. And if the REU doesn't seem to be there at all, check whether a SID or
+some other device is sitting at `$DF00`–`$DFFF`, because that hides it.
 
-SPACE skips the loader's logos and the intro.
+## Controls
 
-**If the loader cannot find the `.reu` file**, load it from the Ultimate's menu: press ENTER on the file and choose *Load into REU*, or
-set *REU Preload* with offset 0. Then start the disk again; the loader notices that the data is already there.
+One fire button is enough to play. If you can, though, do try it with **two buttons**, on a controller that sends them on separate signal lines. It feels so much
+better! REVOLVER is in fact the first official game developed for the **WASDPad+**, a competitive two-button controller.
 
-## Controllers: two buttons recommended
-
-REVOLVER supports one-button joysticks, but **for the best experience we recommend a two-button controller**, one that sends its
-two fire buttons on separate signal lines. REVOLVER is the **first official game developed for the WASDPad+**, a competitive
-two-button controller, so that two-button control works the way it should.
-
-| | Two-button controller (recommended) | One-button joystick |
+| | With two buttons | With one button |
 |---|---|---|
-| **Move** | 8 directions | 8 directions; your gunslinger does not turn while FIRE is held |
-| **Shoot** | FIRE 1 | press FIRE |
-| **Roll** | FIRE 1 + FIRE 2 together | hold FIRE and push the stick **twice quickly in the same direction**: you roll that way |
-| **Special shot** | FIRE 2 | hold FIRE, then quickly **back and forward**, as seen from the way you are facing |
+| **Move** | push the stick, 8 directions | the same, but you won't turn while you hold FIRE |
+| **Shoot** | FIRE 1 | FIRE |
+| **Roll** | FIRE 1 + FIRE 2 together | hold FIRE and push the stick twice, quickly, the way you want to roll |
+| **Special shot** | FIRE 2 | hold FIRE, then flick the stick back and forward, as seen from the way you're facing |
 
-**Choose in the settings** (*Extras → Settings*), separately for the two pairs of players:
+So what do you gain with that second button? Mostly time. Both buttons down, and you're already rolling, while the one-button move takes two
+pushes within about a third of a second. You also save a bullet, since a one-button move always starts with a shot. We're planning a
+bomb throw for later as well.
 
-| Setting | At the start | When to change it |
+Tell the game what you're holding under *Extras → Settings*:
+
+| Setting | To begin with | Change it when… |
 |---|---|---|
-| *2FIRE P1/P2* | enable | *disable* it if players 1 and 2 have one-button joysticks |
-| *2FIRE P3/P4* | disable | *enable* it if their adapter wires the second button and they have two-button controllers |
+| *2FIRE P1/P2* | enable | …players 1 and 2 have one-button joysticks: *disable* |
+| *2FIRE P3/P4* | disable | …your adapter passes on the second button and you have the controllers for it: *enable* |
 
-**What the second button gives you**
+**Are you player 3 or 4?** You plug into the 4-player adapter on the user port. The usual adapters, Protovision's and its clones, don't wire the
+second button, so stick with the one-button moves and leave *2FIRE P3/P4* on *disable*. We're designing an adapter that does wire it, and the game
+is already prepared for it. Old Kingsoft/Starbyte adapters unfortunately won't work; they're wired differently.
 
-- **You roll the moment you need to.** Press both buttons and you are already rolling, in the direction you hold or, without one, the way you are facing. With one button you need two pushes of the stick within about a third of a second.
-- **You do not waste a bullet.** With one button, pressing FIRE for a move also fires a shot. The special shot on FIRE 2 does not.
-- **More to come:** a secondary bomb throw is planned for a later version.
+In the menus, up and down pick a line, left and right change it, FIRE 1 says yes and the ← key takes you back. Forgot which button does what? Press I.
 
-### Players 3 and 4
+## How a duel goes
 
-Players 3 and 4 plug into a 4-player adapter on the user port.
+You start with a few lives, six bullets and a stamina bar. Shoot, duck behind something, reload, and roll out of the way when things get hot. Just
+don't get carried away with the rolling: each one eats half of your stamina, and after two in a row you'll be standing there panting while everybody else
+takes aim.
 
-- **With a common adapter** (Protovision and its clones): leave *2FIRE P3/P4* on *disable*. These adapters do not wire the second button, so both players use the one-button moves above.
-- **With an adapter that wires the second button:** set *2FIRE P3/P4* to *enable*, and FIRE 2 works as it does for players 1 and 2. That adapter does not exist yet; we are designing one for the game.
-- The old Kingsoft/Starbyte adapters are wired differently and do not work.
+Don't get too attached to your cover, either. Barrels, crates, fences and even tombstones fall apart when they're shot at. And if everyone
+is hiding when the clock runs out? Then it's **sudden death**, with one life left for each survivor. (Too cruel? You can switch it off.)
 
-**In the menus:** up and down select a line, left and right change a value, FIRE 1 confirms, and the ← key goes back. The I key shows the controls.
+You decide how long the evening gets: 2–4 players, 3, 5, 7 or 9 rounds, with 20, 30 or 60 seconds for each.
 
-## Gameplay
-
-A round is short and brutal. Everybody starts with a few lives, a six-shooter and a stamina bar. Shoot, reload, take cover, and
-roll out of the line of fire before the other side reads your move. A roll costs half of your stamina, so two in a row leave
-you out of breath and exposed.
-
-- **Cover does not last.** Barrels, crates, fences and tombstones break under fire. Where they stand depends on which of the arena's three layouts you get.
-- **Every hero has a special shot**: a short-range spread for three of the demo's heroes, and a wider shotgun fan for Black Jack Mason.
-- **The arena joins in.** A whistle, a bell or a flicker usually warns you. What you do with it is up to you.
-- **Sudden death:** when the clock runs out, every survivor is left with a single life. It can be switched off in the settings.
-- **Your rules:** 2–4 players, 3, 5, 7 or 9 rounds, 20, 30 or 60 seconds each.
-
-### The gunslingers
+### Pick your gunslinger
 
 | | |
 |:---:|:---:|
-| <img src="images/hero-cole.png" width="216" alt="Marshal Cole"><br>**Marshal Cole**<br>*Lawman*<br>Takes one hit more than the others | <img src="images/hero-scarlett.png" width="216" alt="Scarlett Kane"><br>**Scarlett Kane**<br>*Bounty hunter*<br>Reloads in a flash and hardly ever stops firing |
-| <img src="images/hero-black-jack.png" width="216" alt="Black Jack Mason"><br>**Black Jack Mason**<br>*Outlaw*<br>Five-pellet shotgun blast, deadly up close | <img src="images/hero-red-coyote.png" width="216" alt="Red Coyote"><br>**Red Coyote**<br>*Scout*<br>Stamina returns twice as fast, so the next roll comes sooner |
+| <img src="images/hero-cole.png" width="216" alt="Marshal Cole"><br>**Marshal Cole**<br>The lawman is a tough one: he can take one more hit than the others. A good pick for your first duel. | <img src="images/hero-scarlett.png" width="216" alt="Scarlett Kane"><br>**Scarlett Kane**<br>By the time you've noticed that this bounty hunter is reloading, she's shooting again. |
+| <img src="images/hero-black-jack.png" width="216" alt="Black Jack Mason"><br>**Black Jack Mason**<br>Don't let this outlaw get close! His special shot is a five-pellet shotgun blast. | <img src="images/hero-red-coyote.png" width="216" alt="Red Coyote"><br>**Red Coyote**<br>Love rolling around? The scout's stamina comes back twice as fast as anyone else's. |
 
-**Two more in the full game:** **The Shadow**, a ninja who throws shuriken to the left and the right at once, and **Bowie Bill**, a knife fighter
-with no gun, but with five lives, fast feet and a blade that does triple damage.
+In the full game you'll also meet **The Shadow**, a ninja who throws shuriken left and right at the same time, and **Bowie Bill**, who thinks guns are for
+other people. He brings a knife that does triple damage, five lives and a pair of very quick feet.
 
-### The arenas
+### Where you'll be fighting
 
 | | |
 |:---:|:---:|
-| <img src="images/town.png" width="400" alt="Town with the D.W.C train"><br>**Town**<br>The whistle blows, the barrier opens, and anyone on the track is dead. Grab the crate the train leaves behind for double damage. | <img src="images/graveyard.png" width="400" alt="Graveyard with a ghost and poison gas"><br>**Graveyard**<br>Lightning, drifting poison gas, an open grave that traps you, and ghosts that no bullet can stop. |
+| <img src="images/town.png" width="400" alt="Town with the D.W.C train"> | <img src="images/graveyard.png" width="400" alt="Graveyard with a ghost and poison gas"> |
 
-#### Every arena has its own rules
+**Town** looks peaceful until you hear the whistle. When the barrier opens, get off the track, because nothing saves you from the train, not even a roll. While it
+rattles past it stops bullets, so you can catch your breath behind it. Then run for the crate it leaves behind: double damage for eight seconds! The
+time of day changes from round to round, too. In the midday heat you recover faster in the shade, and at night you can shoot down
+the lanterns. They leave a patch of fire that costs a life, unless you roll through it.
 
-| Arena | What sets it apart |
-|---|---|
-| **Town**<br>*in the demo* | The **steam train** kills anyone on the track, and rolling does not save you. While it passes, it stops bullets and hides whoever is behind it. Whoever picks up the crate it leaves behind deals double damage for eight seconds. |
-| **Graveyard**<br>*in the demo* | In some rounds a cloud drifts across: nobody inside **white fog** can be hit, while **green gas** takes a life every second and a half. Falling into the open grave holds you for two seconds. Shoot at the raven and it flies off; until it returns, **ghosts** come after the players. Only a roll gets you past them. |
-| **Canyon**<br>*(full game)* | The **mine cart** runs up and down its track. It costs a life if it hits you, but it also stops bullets, so it is moving cover. **Dynamite crates** blow up under fire and hurt everyone nearby. Pick up a gold nugget from the wagon and you score an extra point. |
-| **Frontier**<br>*(full game)* | **Mounted archers** gallop in, draw and shoot. Nobody can walk through the campfire, but bullets fly over it. |
-| **Fort Diablo**<br>*(full game)* | Hold FIRE beside the **Gatling gun** to turn it and keep shooting. Its bullets go through everything to the edge of the arena, but you cannot move, and it overheats after about three and a half seconds. When the **bell** tolls, the guard in the tower opens fire on the nearest player. Powder kegs explode. |
-| **Night train**<br>*(full game)* | A gunfight on the roof of a moving train. Step into a **gap between the cars** and you lose a life. Cross on a plank or roll over it. A whistle announces the **tunnel**: roll under its low edge as it sweeps along the roof, or stand on a plank. |
-| **Mississippi**<br>*(full game)* | You move at half speed in the **creek**, and bullets fly over it. The **alligator** may attack anyone who wades near its pond. Three footbridges are the dry way across, and tree crowns hide you. |
+**Graveyard** is where it gets spooky. If white fog drifts in, hide in it, since nobody can hit you there. If the cloud is green, run! That one is poison and takes a life every
+second and a half. Mind the open grave, or you'll spend two seconds in it as a sitting duck. And please leave the raven alone. Shoot at it and it
+flies away, and until it's back, ghosts come after you. Bullets won't stop them. You can only roll out of their way.
 
-#### The ground changes, too
+Each arena comes in three layouts, and the game draws one for every match. So the barrel you hid behind last time may well be somewhere else today.
 
-Every arena has **three layouts**. The game picks one at random at the start of each match, and of each story duel, so
-cover and open lines of fire are not always where you remember them. During a round, the players change the arena
-themselves: they shoot crates and barrels to pieces, and cover disappears.
+**And in the full game?** Five more places to get into trouble:
 
-The Town also changes with the **time of day** from round to round, in random order. The daytime heat slows your recovery in the
-sun, and shade speeds it up. At night, one shot brings a lantern down and leaves a patch of fire that costs a life to walk
-through; you can roll across it. In the Graveyard it is always night. In the full game the Canyon, the Frontier and Fort Diablo change with the
-time of day as well.
+- **Canyon:** dynamite crates, a mine cart that's both a danger and moving cover, and a wagon that drops gold nuggets worth a point.
+- **Frontier:** mounted archers gallop in while you're circling the campfire. You can't cross the fire, but your bullets can.
+- **Fort Diablo:** there's a Gatling gun in the middle. Need we say more? Well, it overheats, you can't move while you're firing it, and when the bell tolls, the guard in the tower joins in.
+- **Night train:** a gunfight on the roof of a moving train. Jump the gaps between the cars with a roll, and when you hear the whistle, get ready to roll under the edge of the tunnel.
+- **Mississippi:** you can wade through the creek, slowly. The alligator likes that. The three footbridges are safer, and you can hide behind the crowns of the trees.
 
-### Ability cards: gamble before you duel (full game)
+### Feeling lucky? (full game)
 
-Switch the cards on, and every match begins at the saloon table. Five cards lie face down. Put your chip on one, watch them
-turn over, and live with your luck: the ability is yours **for the whole match**.
+If you turn on the **ability cards**, the match begins at the saloon table. Five cards lie face down, you put your chip on one, and
+whatever it turns out to be is yours for the whole match:
 
-| Card | What it does |
-|---|---|
-| **Mug of beer** | On your last life, three seconds without a hit win one life back (once per round, not in sudden death) |
-| **Double load** | Your first hit of the round takes two lives |
-| **Horseshoe** | One bullet or stab in four bounces off you |
-| **Steel ball** | The sixth shot of the cylinder goes straight through cover |
-| **Disarm** | Your first hit of the round empties the other gun |
+- **Mug of beer:** down to your last life? Survive three seconds without a hit and you get one back, once per round. (Not in sudden death, sorry.)
+- **Double load:** your first hit of the round takes two lives.
+- **Horseshoe:** about one in four bullets and stabs simply bounces off you.
+- **Steel ball:** the sixth bullet in your cylinder goes straight through cover.
+- **Disarm:** your first hit of the round empties the other one's gun.
 
-## Story mode: dead or alive
+## Playing alone
 
 <div align="center">
 <img src="images/wanted.png" width="400" alt="WANTED poster before a duel of the story mode">
 <img src="images/shooting-gallery.png" width="400" alt="Two-player shooting gallery in front of the saloon">
 </div>
 
-Pick a hero and go hunting. Every duel opens with a WANTED poster, a bounty and a few words the two of you will not take back.
-The opponents fight in a style of their own, and you have a credit to continue after a lost duel (one or two, in the settings), but continuing
-resets your bounty.
+Nobody around tonight? The computer will gladly shoot at you. In story mode you pick a hero and go bounty hunting. Every duel starts with a WANTED poster and a bit of
+trash talk, and each opponent fights in their own way. Lose one, and you can continue as long as you have a credit, but the bounty you've
+collected is gone.
 
-**The demo has the first two duels**, one in the Town and one in the Graveyard, in random order.
+In the demo you can play the first two duels, one in the Town and one in the Graveyard. The full game goes on from there: you'll face all five of the others, each
+sharper than the last. After them comes **Pancho Sanza**, who throws dynamite on the bank of the Mississippi and patches himself up in between. And
+finally, in Fort Diablo, there's **El Diablo** himself, with eight lives, a machine pistol and a $10,000 price on his head. Beat him and you'll find out what becomes of
+your hero.
 
-**In the full game** you hunt all five of the others across five arenas, and they become faster and more accurate and dodge more. Two men are waiting at the end.
-On the bank of the Mississippi, **Pancho Sanza** throws dynamite and patches himself up. In Fort Diablo, **El Diablo** has eight lives,
-a machine pistol and a $10,000 price on his head. Beat him, and your hero gets an ending of their own.
+### Warm up at the shooting gallery
 
-### Shooting gallery
+You'll find it in the Extras menu. For 45 seconds bandits keep popping up from behind the scenery; point the stick at them and fire. You get $100 for a
+hit, $150 if you're quick, and another $500 for every fifth in a row. Careful with the civilians, though: shoot one and you pay $500.
 
-Play it from the Extras menu: 45 seconds, with bandits popping up behind eight pieces of cover. Point the stick at one and press FIRE 1.
+It's even more fun for two, because you're both after the same targets and only the faster one gets paid. Keep an eye out for the spinning star,
+too. It shows up once, only for a second or so, and it's worth $1000!
 
-- A hit pays **$100**, a quick one **$150**, and every fifth hit in a row another **$500**.
-- Shooting a civilian costs you **$500**.
-- **Two players** race for the same targets: only the first to hit gets paid. Once per game a spinning star appears for a second, worth **$1000**.
+## Why does it need a REU?
 
-In the full game the gallery is also a bonus round after the third duel of the story.
+Because that's how the whole thing started. Today's C64s, the Ultimate II+ and the Ultimate 64 among them, can do things we could only dream of back
+then, yet hardly any software makes use of it. We wanted to finally see a game that does. So the REU wasn't bolted on later: REVOLVER was built around it from
+the very first moment.
 
-## What the 16 MB REU makes possible
+And what does it give you? Think of it this way: the C64 has 64 KB of memory, while the full game's data comes to about **3 MB**. All of that sits in the
+REU, and its DMA chip can hand it to the C64 at roughly **a byte per clock cycle**, several times faster than the processor could copy it. It's like having a giant
+cartridge where everything is always within reach. Here's where you'll notice it (the numbers are from the full game, but the demo runs on the same engine):
 
-The REU is not an add-on here. The primary goal of the project was to finally have a game that takes advantage of the special
-abilities of modern C64 variants, such as the Ultimate II+ and the Ultimate 64. The REU has been at the centre of the design
-from day one, and everything below builds on its strengths.
+- **You never wait for the disk.** Once the game has started, arenas, menus, story pages and music are simply there.
+- **Everybody moves smoothly.** Each hero has 80 animation frames, and Bowie Bill and the bosses have even more. They'd never fit into the C64's own memory.
+- **The arenas keep changing.** There are 21 complete bitmap pictures, three for each arena.
+- **The music gets plenty of room.** There's about 570 KB of it, over eight times the C64's whole memory. It streams from the REU to the SID step by step, so it hardly takes any processor time.
+- **Big things can move.** Like the long steam train in the Town with its turning wheels, or, in the full game, the night landscape rushing past the train in several layers.
+- **The light flickers nicely.** The lamplight is prepared in advance and only has to be copied in, so the duel doesn't slow down because of it.
+- **Every arena can have its own tricks.** Each one brings its own piece of program, which is loaded only when you play there.
+- **The intro can show off a bit.** Watch for the zoom into the sheriff's eye. It takes 48 steps!
 
-A Commodore 64 has 64 KB of memory. The full game's data file is **3 MB**. A RAM Expansion Unit holds all of it, and its DMA chip
-can move data into the C64 at about **one byte per clock cycle**, several times faster than a copy loop on the processor.
-The game treats it as a huge, instant cartridge. The demo runs on the same engine; the numbers below are the full game's.
+And all this at the good old 1 MHz. You don't need to turn on any turbo mode.
 
-| With the REU | What you notice |
-|---|---|
-| **Everything is in memory after start-up** | Arenas, menus, story screens and music change without waiting for the disk |
-| **Three complete layouts for each arena**, 21 bitmap pictures in all | The same place does not always play the same way |
-| **80 animation frames for each hero**, and more for Bowie Bill and the bosses | Smooth walking in eight directions, without squeezing the pictures into the C64's own memory |
-| **About 570 KB of music data**, more than eight times the C64's whole memory | Tunes are streamed from the REU to the SID, one step per frame, so little processor time goes into the music |
-| **Large moving scenery** | A long steam train with turning wheels in the Town; in the full game, also a night landscape rushing past the train roof in several layers |
-| **Prepared light and effects** | Flickering light is copied in ready-made instead of being calculated during the duel |
-| **Code on demand** | Each arena has its own program module, brought in only when needed, so it can have its own rules, hazards and tricks |
-| **A 48-step intro zoom** | A smooth camera move into the sheriff's eye |
+## Music
 
-The clock speed stays at the original 1 MHz. No turbo mode is needed.
+Turn it up! The tunes in the menu, the shooting gallery and both arenas of the demo are by Heinrich "MIKROBY" Róbert. Stinger wrote the intro music and *Frontier
+Riders*, which plays while the duellists are insulting each other, and in the full game also *Iron Rails* for the night train and *Bayou Showdown* for the Mississippi.
 
-## Music and sound
+It all works on a single SID. If you have two, the music gets one to itself in the arenas and the gunshots go to the other. You can set this up under *Extras →
+Settings*, or turn the music off if the neighbours complain.
 
-Heinrich "MIKROBY" Róbert's soundtrack has its own tune for the menu, the shooting gallery and both arenas of the demo. The intro music and
-*Frontier Riders*, heard under the story's dialogues, are by Stinger. In the full game there is music for every arena, with
-*Iron Rails* (night train) and *Bayou Showdown* (Mississippi) by Stinger.
+## What's next?
 
-On **one SID**, sound effects interrupt the accompaniment and leave the melody alone. With **two SIDs**, the arena music gets one chip
-to itself and the effects use the other. Choose in *Extras → Settings*: one SID, a second one at `$D420` or `$D500`, or no music.
+We expect to finish the full game in the **first quarter of 2027**, and it will premiere on **itch.io**. A physical edition is in the works as well, with a few extras for
+the fans.
 
-## Release plans
+Until then, have fun with the demo, and tell us how you liked it! You can reach us at [www.retroid.hu](https://www.retroid.hu) or info@retroid.hu.
 
-- **Completion of the full game:** expected in the first quarter of 2027
-- **Premiere:** on **itch.io**
-- **Physical edition:** in the works, with extras for fans
+## Who made it?
 
-## Credits
+- **Idea, programming, tools:** Stinger (Retroid)
+- **Graphics:** CoPass
+- **Music:** Heinrich "MIKROBY" Róbert and Stinger
+- **Testers:** Norbert Krisztián Megott, Péter Krajnyák, Tibor Puskás
+- **Thanks to:** keviny, kumite, igyenes, Ko-Ko, Róbert Tihanyi, RetroStation
 
-**A game by Stinger** (idea, programming, tools), Retroid Presents · **Graphics:** CoPass · **Music:** Heinrich "MIKROBY" Róbert; intro,
-*Frontier Riders*, *Iron Rails* and *Bayou Showdown*: Stinger · **Testers:** Norbert Krisztián Megott, Tibor Puskás
+And a big thank-you to the card game *Bang!* for the inspiration.
 
-Inspired by the card game *Bang!* The full list is in the game: Extras → Credits.
-
-Questions and feedback: [www.retroid.hu](https://www.retroid.hu) · info@retroid.hu
-
-*The pictures were taken in the VICE emulator.*
+*We took the pictures in the VICE emulator.*
 
 ---
 
@@ -250,217 +225,192 @@ Questions and feedback: [www.retroid.hu](https://www.retroid.hu) · info@retroid
 
 # REVOLVER – Western Aréna Párbaj · Limitált demó
 
-**Négy pisztolyhős. Két helyszín. Egy képernyő. Az utolsó, aki talpon marad, viszi a fordulót.**
+**Kapd elő a joystickot, hívd át a haverokat, és intézzétek el úgy, ahogy a vadnyugaton szokás!**
 
-Vadnyugati párbajjáték 1–4 játékosnak **Commodore 64-re**, 6502-es gépi kódban, **16 MB-os REU memóriabővítőre** építve.
+Vadnyugati lövöldözés 1–4 játékosnak, **Commodore 64-re**, **16 MB-os REU-val**
 
 ### [A magyar demó letöltése](../../raw/main/download/revolver_demo_v0.207_hu.zip)
 
-Demó v0.207 · 2026. december 31. · A teljes játék várhatóan 2027 első negyedévében készül el · Premier az itch.io-n
+Demó v0.207 · 2026. december 31.
 
-[Mi van a demóban?](#mi-van-a-demóban) · [Indítás](#mi-kell-hozzá-és-hogyan-indul) · [Irányítás](#irányítás-két-gomb-ajánlott) · [Játékmenet](#játékmenet) · [Hősök](#a-hősök) · [Helyszínek](#a-helyszínek) · [Egyjátékos mód](#egyjátékos-mód-élve-vagy-halva) · [Miért a REU?](#mire-jó-a-16-mb-os-reu) · [Tervek](#tervek)
+[Mi van a demóban?](#mi-van-a-demóban) · [Hogyan indul?](#hogyan-indul) · [Irányítás](#irányítás) · [Így zajlik egy párbaj](#így-zajlik-egy-párbaj) · [Hősök](#válassz-pisztolyhőst) · [Helyszínek](#itt-fogtok-lövöldözni) · [Egyedül](#ha-egyedül-játszol) · [Miért kell a REU?](#miért-kell-hozzá-reu) · [Mi jön még?](#mi-jön-még)
 
-Pörögnek a dobtárak, száll a por, valaki ma este nem ér haza. A REVOLVER-ben legfeljebb négy játékos küzd ugyanazon a pályán,
-ugyanabban a pillanatban: nincs osztott képernyő, nincs görgetés, és sokáig nincs hová bújni. Pillanatok alatt megtanulható. Aztán jön
-a vonat, lángolva lezuhan egy lámpás, szellem mászik ki a sírból, és kiderül, mennyi mindent lehet még kitanulni benne.
+Üdv, idegen! Örülünk, hogy erre jártál.
 
-> **Miért készült?** A modern C64-változatok sokkal többre képesek, mint az eredeti gép, és ideje volt egy olyan játéknak, amely ezt
-> ki is használja. Ez volt az elsődleges cél, ezért a REVOLVER **az első pillanattól kezdve a REU-ra épül**.
-> [Nézd meg, mit ad ez a játéknak](#mire-jó-a-16-mb-os-reu).
+A REVOLVER akkor az igazi, ha páran összezsúfolódtok a gép előtt. Akár négyen is lövöldözhettek egymásra ugyanazon a poros pályán, és aki a végén még áll a
+lábán, azé a forduló. Egy perc alatt bele lehet jönni. Aztán épp céloznál valakire, amikor füttyent a vonat, és máris érteni fogod, miért hangzik
+el annyiszor, hogy „na jó, még egy menet”.
 
 ## Mi van a demóban?
 
-A demót a tartalma korlátozza, nem az idő: nem jár le.
+Elég sok minden, és nem is jár le. Egyszerűen csak egy kisebb szeletet kapsz a játékból:
 
-| | Ez a demó | A teljes játék |
+| | Ebben a demóban | A teljes játékban |
 |---|---|---|
-| **Hősök** | 4: Marshal Cole, Scarlett Kane, Black Jack Mason, Red Coyote | 6: Az Árnyék és Bowie Bill is |
-| **Helyszínek** | 2: Főtér és Temető, három-három pályaváltozattal | 7 helyszín, 21 pályaváltozat |
-| **Többjátékos mód** | párbaj 2–4 játékosnak | ugyanez, választható képességkártyákkal |
+| **Hősök** | Marshal Cole, Scarlett Kane, Black Jack Mason és Red Coyote | hozzájuk csatlakozik Az Árnyék és Bowie Bill |
+| **Helyszínek** | Főtér és Temető, három-három pályaváltozattal | 7 helyszín, 21 pályaváltozat |
+| **Haverokkal** | párbaj 2–4 játékosnak | plusz képességkártyák, ha szeretsz szerencsézni |
 | **Egyjátékos mód** | az első két párbaj | hét párbaj, köztük két főellenség, és minden hősnek saját befejezés |
-| **Céllövölde** | gyakorlás egy vagy két játékosnak | a történetben bónuszkör is |
-| **Ranglista** | a gép kikapcsolásáig marad meg | fájlba menti a játék |
-| **Nyelvek** | magyar és angol | magyar és angol |
+| **Céllövölde** | gyakorolni, egyedül vagy ketten | a történetben bónuszkörként is |
+| **Ranglista** | kikapcsolásig emlékszik rád | fájlba menti az eredményeket |
 
-Lejjebb **(teljes játék)** jelöli, ami a demóban nincs benne.
+Magyarul és angolul is játszhatod. Lejjebb olyasmiről is mesélünk, ami csak a teljes játékban lesz benne. Ezeket jeleztük, nehogy itt keresd őket.
 
-## Mi kell hozzá, és hogyan indul?
+## Hogyan indul?
 
-**Kell hozzá**
+Ezekre lesz szükséged:
 
-- PAL **Commodore 64** **Ultimate II+** cartridge-dzsal, vagy **Ultimate 64 / Ultimate 64 Elite II**
-- az Ultimate beállításaiban: **REU bekapcsolva, 16 MB** · **Command Interface bekapcsolva** · **az A meghajtó 1581 módban** · **cartridge nincs**
-- játékosonként egy kontroller, **lehetőleg kétgombos** (a FIRE 2-t a játék a paddle-vonalról, a POTX-ről olvassa); a 3. és 4. játékoshoz **Protovision 4 Player Adapter** vagy azzal egyező
-- választható: második SID a `$D420` vagy a `$D500` címen
+- egy PAL Commodore 64-re **Ultimate II+** cartridge-dzsal, vagy egy **Ultimate 64 / Ultimate 64 Elite II** gépre
+- az Ultimate-en ezekre a beállításokra: **REU bekapcsolva, 16 MB** · **Command Interface bekapcsolva** · **az A meghajtó 1581 módban** · **cartridge nincs**
+- fejenként egy kontrollerre, lehetőleg kétgombosra, és ha hárman vagy négyen vagytok, egy **Protovision 4 Player Adapterre** (vagy egy vele egyezőre)
+- ha van, jól jön egy második SID a `$D420` vagy a `$D500` címen, de nélküle is minden megy
 
-A `$DF00`–`$DFFF` (I/O2) címen ne legyen SID vagy más eszköz, mert eltakarja a REU-t.
+Megvan minden? Akkor nincs más hátra:
 
-**Indítás**
+1. Töltsd le és csomagold ki. A `.d81` és a `.reu` maradjon együtt, egy mappában.
+2. Csatold a `.d81`-et.
+3. Írd be, hogy `LOAD"*",8,1`, aztán `RUN`, és már mehet is! Láttad már az intrót? SPACE-szel átugorhatod.
 
-1. Csomagold ki a letöltött fájlt. A `.d81` és a `.reu` maradjon ugyanabban a mappában.
-2. Csatold a `.d81` fájlt.
-3. Írd be: `LOAD"*",8,1`, majd `RUN`.
+**Nem találja a `.reu` fájlt?** Semmi gond, kézzel is betöltheted: az Ultimate menüjében nyomj ENTER-t a fájlon, válaszd a *Load into REU* pontot, és
+indítsd újra a lemezt. A *REU Preload* is jó, 0 eltolással. Ha pedig úgy tűnik, mintha REU sem volna a gépben, nézd meg, nem ül-e egy SID vagy
+más eszköz a `$DF00`–`$DFFF` címen, mert az eltakarja.
 
-A betöltő logói és az intró SPACE-szel átugorhatók.
+## Irányítás
 
-**Ha a betöltő nem találja a `.reu` fájlt**, töltsd be az Ultimate menüjéből: a fájlon ENTER, majd *Load into REU*, vagy állítsd be a
-*REU Preload* pontot 0 eltolással. Utána indítsd újra a lemezt: a betöltő észreveszi, hogy az adat már a REU-ban van.
+Egy tűzgombbal is simán játszhatsz. De ha teheted, próbáld ki **két gombbal**, olyan kontrollerrel, amelyik külön jelúton küldi a kettőt. Összehasonlíthatatlanul jobb
+érzés! A REVOLVER egyébként a **WASDPad+**, egy kompetitív kétgombos kontroller első hivatalos fejlesztése.
 
-## Irányítás: két gomb ajánlott
-
-A játék az egygombos joystickokat is támogatja, de **a legjobb élményhez kétgombos kontrollert ajánlunk**, amely a két tűzgombot
-külön jelúton küldi. A REVOLVER a **WASDPad+** kompetitív kétgombos kontroller **első hivatalos fejlesztése**, hogy a kétgombos
-irányítás úgy működjön, ahogyan kell.
-
-| | Kétgombos kontroller (ajánlott) | Egygombos joystick |
+| | Két gombbal | Egy gombbal |
 |---|---|---|
-| **Mozgás** | 8 irány | 8 irány; amíg nyomva tartod a tüzet, a hősöd nem fordul el |
+| **Mozgás** | joystickkal, 8 irányba | ugyanúgy, de amíg nyomod a tüzet, nem fordulsz el |
 | **Lövés** | FIRE 1 | FIRE |
-| **Gurulás** | FIRE 1 + FIRE 2 együtt | FIRE nyomva tartva, és **kétszer gyorsan ugyanabba az irányba**: arra gurulsz |
-| **Speciális lövés** | FIRE 2 | FIRE nyomva tartva, és gyorsan **hátra, majd előre**, ahhoz képest, amerre a hősöd néz |
+| **Gurulás** | FIRE 1 + FIRE 2 egyszerre | tartsd nyomva a tüzet, és bökj a joystickkal kétszer gyorsan arra, amerre gurulnál |
+| **Speciális lövés** | FIRE 2 | tartsd nyomva a tüzet, és gyorsan húzd hátra, majd told előre a joystickot (ahhoz képest, amerre nézel) |
 
-**A beállításokban** (*Extra → Beállítások*) a két játékospárnak külön választható:
+Hogy mit nyersz a második gombbal? Leginkább időt. Lenyomod a kettőt, és már gurulsz is, míg egy gombbal kétszer kell bökni kb. harmad másodpercen belül. Meg egy
+golyót is spórolsz, mert az egygombos mozdulat mindig lövéssel kezdődik. Később egy bombadobást is szeretnénk rátenni.
 
-| Beállítás | Alapból | Mikor állítsd át? |
+Az *Extra → Beállítások* alatt mondd meg a játéknak, mi van a kezedben:
+
+| Beállítás | Alapból | Állítsd át, ha… |
 |---|---|---|
-| *2FIRE P1/P2* | igen | nem-re, ha az 1. és 2. játékos egygombos joystickkal játszik |
-| *2FIRE P3/P4* | nem | igen-re, ha az adapter a második gombot is beköti, és kétgombos kontrollerek vannak rajta |
+| *2FIRE P1/P2* | igen | …az 1. és a 2. játékosnak egygombos joystickja van: *nem* |
+| *2FIRE P3/P4* | nem | …az adaptered a második gombot is átadja, és kontrolleretek is van hozzá: *igen* |
 
-**Mit ad a második gomb?**
+**Te vagy a 3. vagy a 4. játékos?** Akkor a userportra dugott adapterbe csatlakozol. A megszokott adapterek, vagyis a Protovision-féle és a klónjai, nem kötik be a második
+gombot, úgyhogy maradj az egygombos mozdulatoknál, a *2FIRE P3/P4* pedig a „nem”-en. Már tervezünk egy olyan adaptert, amelyik ezt is tudja, és a
+játék fel van rá készítve. A régi Kingsoft/Starbyte adapterek sajnos nem jók hozzá, azok másképp vannak bekötve.
 
-- **Azonnal gurulsz.** A két gomb együttes megnyomására a hősöd rögtön gurul a tartott irányba, irány nélkül pedig arra, amerre néz. Egy gombbal ehhez két mozdulat kell kb. harmad másodpercen belül.
-- **Nem megy el fölöslegesen egy golyó.** Egy gombnál a mozdulat elején a játék mindig lő is egyet. A FIRE 2-re adott speciális lövésnél ez nincs.
-- **Később:** egy másodlagos bombadobás is tervben van.
+A menükben fel-le lépkedsz, balra-jobbra állítasz, FIRE 1-gyel választasz, a ← billentyűvel pedig visszalépsz. Elfelejtetted, melyik gomb mit csinál? Nyomd meg az I-t!
 
-### A 3. és 4. játékos
+## Így zajlik egy párbaj
 
-A 3. és 4. játékos a userportra dugott 4 játékos adapterrel játszik.
+Van néhány életed, hat golyód és egy staminacsíkod. Lősz, beugrasz valami mögé, újratöltesz, és ha forró a helyzet, elgurulsz. Csak ne vidd túlzásba a
+gurulást: mindegyik a stamina felét viszi el, és kettő után ott állsz lihegve, miközben a többiek szépen célba vesznek.
 
-- **Szokásos adapterrel** (Protovision és klónjai): a *2FIRE P3/P4* maradjon „nem”. Ezek az adapterek nem kötik be a második gombot, ezért a két játékos az egygombos mozdulatokat használja.
-- **A második gombot is bekötő adapterrel:** állítsd a *2FIRE P3/P4* sort „igen”-re, és a FIRE 2 úgy működik, mint az 1. és 2. játékosnál. Ilyen adapter még nincs, most tervezzük a játékhoz.
-- A régi Kingsoft/Starbyte adapterek más bekötésűek, azokkal nem működik.
+A fedezékedhez se ragaszkodj nagyon. A hordó, a láda, a kerítés, de még a sírkő is szétesik, ha elég golyót kap. És ha mindenki csak bujkál, amíg le nem jár az idő?
+Akkor jön a **hirtelen halál**, és minden túlélőnek egyetlen élete marad. (Túl kegyetlen? Ki is kapcsolhatod.)
 
-**A menükben:** fel/le a sorok között, balra/jobbra az értékek, FIRE 1 választ, a ← billentyű visszalép. Az I billentyű az irányítást mutatja.
+Hogy meddig tart az este, azt ti döntitek el: 2–4 játékos, 3, 5, 7 vagy 9 forduló, egyenként 20, 30 vagy 60 másodperc.
 
-## Játékmenet
+### Válassz pisztolyhőst!
 
-Egy forduló rövid és kíméletlen. Mindenki néhány élettel, hatlövetűvel és staminával indul. Lőj, tölts újra, keress fedezéket, és
-gurulj ki a tűzvonalból, mielőtt a másik kiismer. Egy gurulás a stamina felét viszi el, ezért két egymás utáni gurulás után
-kifulladsz, és meg kell várnod, amíg a stamina újra megtelik.
+- **Marshal Cole**, a törvény embere. Kemény fickó, eggyel több találatot bír ki, mint a többiek. Első párbajhoz jó választás.
+- **Scarlett Kane**, a fejvadász. Mire észreveszed, hogy tölt, már megint lő.
+- **Black Jack Mason**, a bandita. Ne engedd közel magadhoz! A speciális lövése öt sörétet küld feléd egyszerre.
+- **Red Coyote**, a felderítő. Szeretsz gurulni? Neki kétszer olyan gyorsan jön vissza a staminája, mint bárki másnak.
 
-- **A fedezék nem tart örökké.** A hordók, ládák, kerítések és sírkövek szétlőhetők. A helyük a három pályaváltozattól függ.
-- **Minden hősnek van speciális lövése:** a demóban hárman rövid hatótávú, szóródó lövést adnak le, Black Jack Mason pedig szélesebb sörétes legyezőt.
-- **A pálya is beleszól.** Fütty, harang vagy villogás általában előre jelzi. Hogy mit kezdesz vele, az rajtad áll.
-- **Hirtelen halál:** ha lejár az idő, minden túlélőnek egy élete marad. A beállításokban kikapcsolható.
-- **A te szabályaid:** 2–4 játékos, 3, 5, 7 vagy 9 forduló, fordulónként 20, 30 vagy 60 másodperc.
+A teljes játékban **Az Árnyékkal** is összefuthatsz, aki ninja, és egyszerre dobál shurikent balra meg jobbra. És ott lesz **Bowie Bill**, aki szerint a
+pisztoly másoknak való: ő késsel jön, háromszoros sebzéssel, öt élettel, és nagyon fürgén szedi a lábát.
 
-### A hősök
+### Itt fogtok lövöldözni
 
-| Hős | Szerep | Különlegesség |
-|---|---|---|
-| **Marshal Cole** | törvényőr | egy találattal többet bír ki, mint a többiek |
-| **Scarlett Kane** | fejvadász | villámgyorsan tölt újra, szinte folyamatosan tüzel |
-| **Black Jack Mason** | bandita | ötsörétes speciális lövés, közelről pusztító |
-| **Red Coyote** | felderítő | kétszer olyan gyorsan visszatérő stamina, hamarabb jön az új gurulás |
-| **Az Árnyék** *(teljes játék)* | ninja | egyszerre balra és jobbra dob shurikent |
-| **Bowie Bill** *(teljes játék)* | késes | nem lő, hanem szúr: háromszoros sebzés, öt élet, gyors láb |
+A **Főtér** békésnek látszik, amíg meg nem hallod a füttyöt. Ha nyílik a sorompó, tűnj el a sínről, mert a vonat ellen semmi sem véd, a gurulás sem! Amíg elzakatol,
+felfogja a golyókat, úgyhogy mögötte kifújhatod magad. Utána viszont fuss a ládáért, amit ott hagy: nyolc másodpercig dupla sebzést kapsz tőle. A napszak is
+fordulónként változik. Déli hőségben az árnyékban hamarabb összeszeded magad, éjszaka pedig lelőheted a lámpásokat. Ahová leesnek, ott tűz lesz, és egy
+életedbe kerül, ha belesétálsz. Átgurulni szabad.
 
-### A helyszínek
+A **Temető** már kísértetiesebb. Ha fehér köd úszik be, bújj bele nyugodtan, ott senki sem talál el. Ha viszont zöld, akkor futás! Az mérges gáz, és másfél
+másodpercenként elvisz egy életet. Vigyázz a nyitott sírral is, mert ha beleesel, két másodpercig te vagy a céltábla. A hollót pedig, kérünk, hagyd békén. Ha
+rálősz, elrepül, és amíg vissza nem jön, szellemek járnak a nyomodban. Golyóval hiába próbálkozol, csak elgurulni tudsz előlük.
 
-| Helyszín | Mitől különleges? |
-|---|---|
-| **Főtér**<br>*a demóban* | A **gőzvonat** mindenkit megöl a sínen, a gurulás sem véd. Amíg elhalad, felfogja a golyókat, és eltakarja, aki mögötte áll. Az utána maradt láda nyolc másodpercig dupla sebzést ad. |
-| **Temető**<br>*a demóban* | Egyes fordulókban felhő úszik át: a **fehér ködben** állót nem lehet eltalálni, a **zöld gáz** másfél másodpercenként egy életet vesz el. A nyitott sír két másodpercig fogva tart. Lövésre a holló elrepül, és amíg távol van, **szellemek** jönnek a játékosokra. A golyó nem fog rajtuk, csak gurulással lehet kitérni. |
-| **Kanyon**<br>*(teljes játék)* | A **csille** fel-le jár a sínen: ha elüt, egy életbe kerül, de a golyókat is felfogja, tehát mozgó fedezék. A **dinamitos ládák** lövésre felrobbannak. A lovaskocsiról lehulló aranyrög egy pontot ér. |
-| **Határvidék**<br>*(teljes játék)* | **Lovas íjászok** vágtatnak be, és nyilaznak. A tábortűzön nem lehet átmenni, de a golyó átrepül fölötte. |
-| **Erőd**<br>*(teljes játék)* | Állj a **gatling** mellé, és tartsd nyomva a tüzet: forgathatod, és folyamatosan lő, a lövedékei mindenen áthatolnak. Közben nem mozoghatsz, és kb. három és fél másodperc után túlmelegszik. Ha megkondul a **harang**, a toronyőr a legközelebbi játékosra lő. A lőporos hordók robbannak. |
-| **Éjszakai vonat**<br>*(teljes játék)* | Tűzharc egy robogó vonat tetején. Aki a **kocsik közé** lép, egy életet veszít; pallón vagy gurulva lehet átjutni. Sípszó jelzi az **alagutat**: gurulj át az alacsony pereme alatt, vagy állj egy pallóra. |
-| **Mississippi**<br>*(teljes játék)* | A **patakban** fele olyan gyorsan haladsz, a golyók átszállnak fölötte. Az **aligátor** rátámadhat arra, aki a tava közelében gázol. Három gyaloghíd vezet át szárazon, a fák lombja pedig eltakar. |
+Mindkét helyszínnek három változata van, és a játék minden meccs előtt sorsol egyet. Szóval a hordó, ami múltkor megmentett, lehet, hogy ma már máshol áll.
 
-**A pálya is változik.** Minden helyszínnek **három pályaváltozata** van. A játék minden meccs és minden egyjátékos párbaj elején véletlenszerűen választ közülük.
-Forduló közben ti magatok is átalakítjátok a pályát: a szétlőtt ládák és hordók helyén nem marad fedezék.
+**És a teljes játékban?** Még öt hely, ahol bajba kerülhetsz:
 
-A Főtéren fordulónként a **napszak** is változik, véletlenszerű sorrendben. Nappal a tűző napon lassabban, árnyékban gyorsabban
-tér vissza a stamina. Éjszaka egy lövéssel leverhetők a lámpások: a tűz egy életbe kerül annak, aki belelép, de gurulva át lehet jutni rajta. A Temetőben
-mindig éjszaka van. A teljes játékban a Kanyon, a Határvidék és az Erőd napszakai is változnak.
+- **Kanyon:** dinamitos ládák, egy csille, ami elüt, de fedezéknek is jó, meg egy lovaskocsi, ami néha elhagy egy-egy pontot érő aranyrögöt.
+- **Határvidék:** miközben a tábortüzet kerülgeted, lovas íjászok vágtatnak be. A tűzön te nem mehetsz át, a golyód igen.
+- **Erőd:** középen ott egy gatling. Kell ennél több? Na jó, azért túlmelegszik, lövés közben nem mozdulhatsz mellőle, és ha megkondul a harang, a toronyőr is beszáll.
+- **Éjszakai vonat:** tűzpárbaj egy robogó vonat tetején. A kocsik közti résen átgurulhatsz, ha pedig sípszót hallasz, készülj, mert az alagút pereme alatt is gurulni kell.
+- **Mississippi:** a patakon át lehet gázolni, csak lassan. Az aligátor ennek kifejezetten örül. A három gyaloghíd biztonságosabb, a fák lombja mögé meg el is bújhatsz.
 
-### Képességkártyák: szerencsejáték a párbaj előtt (teljes játék)
+### Szerencsés napod van? (teljes játék)
 
-Ha bekapcsolod, minden meccs a szalon asztalánál kezdődik. Öt lap fekszik lefordítva. Tedd az egyikre a zsetonod, nézd végig, ahogy
-megfordulnak, és élj a szerencséddel: a képesség **az egész meccsre** a tiéd.
+Ha bekapcsolod a **képességkártyákat**, a meccs a szalon asztalánál kezdődik. Öt lap fekszik lefordítva, ráteszed az egyikre a zsetonodat, és ami alatta van, az
+egész meccsre a tiéd:
 
-| Kártya | Mit tud? |
-|---|---|
-| **Korsó sör** | az utolsó életednél három másodperc találat nélkül visszaad egy életet (fordulónként egyszer, hirtelen halálban nem) |
-| **Dupla töltet** | a forduló első találatod két életet visz |
-| **Patkó** | négyből egy golyó vagy szúrás lepattan rólad |
-| **Acélgolyó** | a tár hatodik lövése átmegy a fedezéken |
-| **Lefegyverzés** | a forduló első találatod kiüríti az ellenfél tárát |
+- **Korsó sör:** már csak egy életed van? Bírj ki három másodpercet találat nélkül, és kapsz még egyet, fordulónként egyszer. (Hirtelen halálban sajnos nem.)
+- **Dupla töltet:** a forduló első találatod két életet visz.
+- **Patkó:** nagyjából minden negyedik golyó vagy szúrás egyszerűen lepattan rólad.
+- **Acélgolyó:** a tár hatodik golyója átmegy a fedezéken.
+- **Lefegyverzés:** a forduló első találatod kiüríti a másik tárát.
 
-## Egyjátékos mód: élve vagy halva
+## Ha egyedül játszol
 
-Válassz hőst, és indulj vadászni. Minden párbaj előtt WANTED-plakát, vérdíj és néhány olyan mondat jön, amit egyikőtök sem
-von vissza. Az ellenfelek mind a maguk stílusában harcolnak. Vesztes párbaj után a kreditedből folytathatod (egy vagy kettő, a beállításokban),
-de a vérdíjad nullázódik.
+Ma este senki sem ér rá? A gép szívesen lő rád helyettük. Az egyjátékos módban választasz egy hőst, és elindulsz fejpénzre vadászni. Minden párbaj egy WANTED-plakáttal és némi
+szájkaratéval kezdődik, és minden ellenfél másképp harcol. Ha kikapsz, a kreditedből folytathatod, csak az addig összeszedett vérdíjnak kell búcsút intened.
 
-**A demóban az első két párbaj játszható**, egy a Főtéren és egy a Temetőben, véletlenszerű sorrendben.
+A demóban az első két párbajt játszhatod végig, egyet a Főtéren, egyet a Temetőben. A teljes játékban innen megy tovább a történet: mind az öt pisztolyhőssel megküzdesz, és
+egyik keményebb dió, mint a másik. Utánuk a Mississippi partján **Pancho Sanza** vár, aki dinamitot dobál, közben meg foltozgatja magát. A legvégén pedig, az Erődben, maga **El
+Diablo**: nyolc élet, géppisztoly és tízezer dollár a fejére. Ha őt is legyőzöd, megtudod, mi lett a hősödből.
 
-**A teljes játékban** mind az öt másik hőst levadászod öt helyszínen, és egyre gyorsabbak, pontosabbak, ügyesebben gurulnak. A végén két ember vár:
-a Mississippi partján **Pancho Sanza**, aki dinamitot dob és gyógyítja magát, az Erődben pedig **El Diablo**, nyolc élettel, géppisztollyal és 10 000 dolláros vérdíjjal. Ha legyőzöd,
-a hősöd saját befejezést kap.
+### Bemelegítésnek ott a céllövölde
 
-### Céllövölde
+Az Extra menüben találod. 45 másodpercig ugrálnak elő a banditák, te meg arra tolod a joystickot, amerre kibukkannak, és lősz. Egy találat $100, ha gyors vagy, $150, és minden
+ötödik egymás utáni találatért még $500 üti a markodat. A civilekre azért vigyázz: ha egyet lelősz, $500-ba kerül neked!
 
-Az Extra menüből indul: 45 másodperc, a banditák nyolc fedezék mögül bukkannak fel. Told a joystickot a célpont irányába, és lőj FIRE 1-gyel.
+Ketten még jobb, mert ugyanazokra a célpontokra vadásztok, és csak a gyorsabb kap pénzt. Figyeljétek a forgó csillagot is! Egyszer villan fel, alig egy másodpercre, és $1000-t ér.
 
-- Egy találat **$100**, gyorsan elkapva **$150**, minden ötödik egymás utáni találat még **$500**.
-- Ha civilt lősz le, az **$500** mínusz.
-- **Két játékossal** közösek a célpontok: csak az kap pénzt, aki előbb talál. Játékonként egyszer egy forgó csillag is felvillan, **$1000**-t ér.
+## Miért kell hozzá REU?
 
-A teljes játékban a harmadik párbaj után bónuszkörként is jön.
+Mert az egész ezzel kezdődött. A mai C64-ek, például az Ultimate II+ és az Ultimate 64, olyasmiket tudnak, amikről annak idején csak álmodtunk, mégis alig van program, ami
+kihasználja őket. Szerettük volna, hogy végre legyen egy ilyen játék. A REU-t ezért nem utólag tettük hozzá: a REVOLVER az első pillanattól kezdve köré épült.
 
-## Mire jó a 16 MB-os REU?
+És mit kapsz tőle? Gondolj bele: a C64-ben 64 KB memória van, a teljes játék adatai meg nagyjából **3 MB**-ot tesznek ki. Ez mind ott ül a REU-ban, és a DMA-áramköre
+órajelenként kb. **egy bájtot** ad át a C64-nek, sokkal gyorsabban, mint ahogy a processzor másolni tudná. Olyan, mintha egy óriási cartridge lenne a gépben, amin mindig minden
+kéznél van. Hogy ebből mit veszel észre? (A számok a teljes játékéi, de a demóban is ugyanaz a motor dolgozik.)
 
-A REU itt nem kiegészítő. A projekt elsődleges célja az volt, hogy végre szülessen egy játék, amely kihasználja a modern C64-változatok,
-például az Ultimate II+ és az Ultimate 64 különleges képességeit. A REU az első naptól a tervezés középpontjában áll, és minden, ami itt következik, az előnyeire épül.
+- **Nem kell a lemezre várnod.** Ha egyszer elindult a játék, a pályák, a menük, a történet képei és a zenék azonnal ott vannak.
+- **Szépen mozog mindenki.** Minden hősnek 80 animációs fázisa van, Bowie Billnek és a főellenségeknek még több. Ennyi sosem férne el a C64 saját memóriájában.
+- **A pályák sem mindig ugyanolyanok.** Összesen 21 teljes bitmap kép van a játékban, helyszínenként három.
+- **A zenének is bőven jut hely.** Kb. 570 KB, több mint nyolcszor annyi, mint a C64 egész memóriája! Lépésenként csordogál a REU-ból a SID-be, így a processzornak alig van vele dolga.
+- **Nagy dolgok is megmozdulhatnak.** Mint a Főtéren a hosszú gőzvonat, forgó kerekekkel, vagy a teljes játékban az éjszakai táj, ami több rétegben suhan el a vonat mellett.
+- **Szépen pislákolnak a fények.** A lámpafény előre elkészül, a játéknak csak be kell másolnia, így a párbaj sem lassul be tőle.
+- **Minden pályának lehetnek saját trükkjei.** Mindegyik hozza a maga programrészét, ami csak akkor kerül be, amikor ott játszotok.
+- **Az intró is villanthat egy kicsit.** Figyeld, ahogy a kamera ráközelít a seriff szemére: 48 lépésben teszi!
 
-A Commodore 64-nek 64 KB memóriája van. A teljes játék adatfájlja **3 MB**. A REU az egészet egyszerre tárolja, a DMA-áramköre pedig
-órajelenként kb. **egy bájtot** tud a C64-be másolni, többször gyorsabban, mint a processzor egy másolóciklussal. A játék úgy
-használja, mint egy óriási, azonnal elérhető cartridge-ot. A demó ugyanezzel a motorral fut; a lenti számok a teljes játékéi.
+És mindez a jó öreg 1 MHz-en megy, semmilyen turbót nem kell bekapcsolnod.
 
-| A REU-val | Amit észreveszel belőle |
-|---|---|
-| **Indítás után minden a memóriában van** | A helyszínek, menük, történetképek és zenék lemezre várás nélkül váltanak |
-| **Helyszínenként három teljes pályaváltozat**, összesen 21 bitmap kép | Ugyanaz a hely nem mindig ugyanúgy játszódik |
-| **Hősönként 80 animációs fázis**, Bowie Billnek és a főellenségeknek még több | Folyamatos járás nyolc irányba, anélkül, hogy a képeket a C64 saját memóriájába kellene zsúfolni |
-| **Kb. 570 KB zenei adat**, a C64 teljes memóriájának több mint nyolcszorosa | A zene a REU-ból érkezik a SID-be, képkockánként egy lépés, így alig visz el processzoridőt |
-| **Nagy, mozgó díszletek** | A Főtéren hosszú gőzvonat forgó kerekekkel; a teljes játékban a vonat teteje mellett több rétegben elsuhanó éjszakai táj is |
-| **Előre elkészített fények és effektek** | A pislákoló fényt készen másolja be a játék, nem a párbaj közben számolja ki |
-| **Programrészek igény szerint** | Minden helyszínnek saját programmodulja van, ezért saját szabályai, veszélyei és trükkjei lehetnek |
-| **48 lépéses közelítés az intróban** | A kamera folyamatosan közelít a seriff szemére |
+## Zene
 
-Az órajel az eredeti 1 MHz marad, turbó mód nem kell.
+Hangosítsd fel! A menü, a céllövölde és a demó két helyszínének zenéjét Heinrich „MIKROBY” Róbert írta. Az intró zenéje és a *Frontier Riders*, ami a párbaj előtti
+szócsaták alatt szól, Stinger munkája, ahogy a teljes játékban az éjszakai vonat zenéje, az *Iron Rails*, és a Mississippié, a *Bayou Showdown* is.
 
-## Zene és hang
+Egy SID-en is szépen szól minden. Ha kettő van a gépedben, a pályákon az egyik csak a zenével foglalkozik, a másikon meg dörögnek a pisztolyok. Ezt az *Extra → Beállítások* alatt
+választhatod ki, és ha már szólt a szomszéd, a zenét ott ki is kapcsolhatod.
 
-Heinrich „MIKROBY” Róbert zenéi külön szólnak a menüben, a céllövöldében és a demó mindkét helyszínén. Az intró zenéje és a párbeszédek alatt hallható
-**Frontier Riders** Stinger szerzeménye. A teljes játékban minden helyszínnek van zenéje; az **Iron Rails** (éjszakai vonat) és a
-**Bayou Showdown** (Mississippi) szintén Stingeré.
+## Mi jön még?
 
-**Egy SID-en** a hangeffektek a kíséret helyére lépnek, a dallam végig szól. **Két SID-del** a pályák zenéje külön chipet kap, az effektek a másikon szólnak. Az *Extra → Beállítások*
-oldalon választható: egy SID, második SID a `$D420` vagy a `$D500` címen, vagy nincs zene.
+A teljes játékkal várhatóan **2027 első negyedévében** készülünk el, a premier az **itch.io**-n lesz. Készül egy fizikai kiadás is, pár extrával a rajongóknak.
 
-## Tervek
+Addig is jó szórakozást a demóhoz, és meséld el, hogy tetszett! Itt elérsz minket: [www.retroid.hu](https://www.retroid.hu), info@retroid.hu.
 
-- **A teljes játék elkészülése:** várhatóan 2027 első negyedéve
-- **Premier:** az **itch.io**-n
-- **Fizikai kiadás:** készül, extrákkal a rajongóknak
+## Kik csinálták?
 
-## Készítők
+- **Ötlet, programozás, eszközök:** Stinger (Retroid)
+- **Grafika:** CoPass
+- **Zene:** Heinrich „MIKROBY” Róbert és Stinger
+- **Tesztelők:** Norbert Krisztián Megott, Péter Krajnyák, Tibor Puskás
+- **Köszönet:** keviny, kumite, igyenes, Ko-Ko, Róbert Tihanyi, RetroStation
 
-**A Game by Stinger** (ötlet, programozás, eszközök), Retroid Presents · **Grafika:** CoPass · **Zene:** Heinrich „MIKROBY” Róbert; az intró, a
-Frontier Riders, az Iron Rails és a Bayou Showdown: Stinger · **Tesztelők:** Norbert Krisztián Megott, Tibor Puskás
-
-Az ihletet a *Bang!* kártyajáték adta. A teljes lista a játékban: Extra → Credits.
-
-Kérdés, visszajelzés: [www.retroid.hu](https://www.retroid.hu) · info@retroid.hu
+És persze köszönjük a *Bang!* kártyajátéknak az ihletet!
